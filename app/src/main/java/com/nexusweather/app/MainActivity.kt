@@ -21,6 +21,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.*
@@ -186,4 +187,17 @@ private fun dayName(s: String): String = runCatching { LocalDate.parse(s).format
 
 @Composable private fun SectionTitle(title: String, subtitle: String) { Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) { Text(title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp); Text(subtitle, color = Muted, fontSize = 9.sp, letterSpacing = 1.sp) } }
 @Composable private fun Metric(label: String, value: String, icon: String) { Column { Text(label, color = Muted, fontSize = 8.sp, letterSpacing = 1.sp); Spacer(Modifier.height(5.dp)); Row(verticalAlignment = Alignment.CenterVertically) { Text(icon, color = Cyan, fontSize = 14.sp); Spacer(Modifier.width(5.dp)); Text(value, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) } } }
-@Composable private fun SmallMetric(label: String, value: String, symbol: String) { Column(Modifier.weight(1f).clip(RoundedCornerShape(18.dp)).background(Panel).border(1.dp, Color(0x223F5E80), RoundedCornerShape(18.dp)).padding(13.dp)) { Text(symbol, color = Cyan, fontSize = 22.sp); Spacer(Modifier.height(10.dp)); Text(value, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold); Text(label, color = Muted, fontSize = 8.sp, letterSpacing = 1.sp) } }
+@Composable private fun SmallMetric(label: String, value: String, symbol: String) {
+    Column(
+        Modifier
+            .clip(RoundedCornerShape(18.dp))
+            .background(Panel)
+            .border(1.dp, Color(0x223F5E80), RoundedCornerShape(18.dp))
+            .padding(13.dp)
+    ) {
+        Text(symbol, color = Cyan, fontSize = 22.sp)
+        Spacer(Modifier.height(10.dp))
+        Text(value, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Text(label, color = Muted, fontSize = 8.sp, letterSpacing = 1.sp)
+    }
+}
