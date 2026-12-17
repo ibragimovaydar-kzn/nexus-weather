@@ -84,7 +84,7 @@ private suspend fun loadWeather(place: Place): Weather {
     val temps = ints(h,"temperature_2m").drop(start).take(24)
     val codes = ints(h,"weather_code").drop(start).take(24)
     val dates = d.getJSONArray("time")
-    Weather(place, cur.getDouble("temperature_2m").toInt(), cur.getDouble("apparent_temperature").toInt(), cur.getInt("weather_code"), cur.getInt("relative_humidity_2m"), cur.getDouble("wind_speed_10m").toInt(), cur.getDouble("pressure_msl").toInt(), d.getJSONArray("uv_index_max").optDouble(0), ht, temps, codes,
+    return Weather(place, cur.getDouble("temperature_2m").toInt(), cur.getDouble("apparent_temperature").toInt(), cur.getInt("weather_code"), cur.getInt("relative_humidity_2m"), cur.getDouble("wind_speed_10m").toInt(), cur.getDouble("pressure_msl").toInt(), d.getJSONArray("uv_index_max").optDouble(0), ht, temps, codes,
         (0 until dates.length()).map { dates.getString(it) }, ints(d,"temperature_2m_max"), ints(d,"temperature_2m_min"), ints(d,"weather_code"), ints(d,"precipitation_probability_max"))
 }
 
